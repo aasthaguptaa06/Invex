@@ -8,10 +8,10 @@ Inventory management for a D2C fashion brand that people run by clicking or typi
 
 | | Link |
 |---|---|
-| Admin app | `https://YOUR-APP.onrender.com` |
-| Agentic JSON site | `https://YOUR-APP.onrender.com/agent` |
-| MCP server | `https://YOUR-APP.onrender.com/mcp` |
-| API reference | `https://YOUR-APP.onrender.com/docs` |
+| Admin app | `https://invex-foqk.onrender.com` |
+| Agentic JSON site | `https://invex-foqk.onrender.com/agent` |
+| MCP server | `https://invex-foqk.onrender.com/mcp` |
+| API reference | `https://invex-foqk.onrender.com/docs` |
 | Demo video | `ADD-VIDEO-LINK` |
 
 ## Demo logins
