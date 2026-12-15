@@ -1,0 +1,12 @@
+# Render Blueprint: New > Blueprint, pick this repository, Apply.
+services:
+  - type: web
+    name: invex
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+# The free plan has no permanent disk, so SQLite data goes back to the demo data on each restart.
+# To keep data, add DATABASE_URL (a PostgreSQL address) under Environment in the Render dashboard.

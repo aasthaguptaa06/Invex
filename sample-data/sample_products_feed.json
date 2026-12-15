@@ -1,0 +1,202 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Handloom Kurta",
+      "handle": "handloom-kurta",
+      "product_type": "Kurtas",
+      "options": [
+        {
+          "name": "Color"
+        },
+        {
+          "name": "Size"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "NL-KUR-S",
+          "price": "1899.00",
+          "option1": "Blue",
+          "option2": "S"
+        },
+        {
+          "sku": "NL-KUR-M",
+          "price": "1899.00",
+          "option1": "Blue",
+          "option2": "M"
+        },
+        {
+          "sku": "NL-KUR-L",
+          "price": "1899.00",
+          "option1": "Blue",
+          "option2": "L"
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": 2,
+      "title": "Merino Crew Sweater",
+      "handle": "merino-crew-sweater",
+      "product_type": "Knitwear",
+      "options": [
+        {
+          "name": "Color"
+        },
+        {
+          "name": "Size"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "NL-SWT-M",
+          "price": "3299.00",
+          "option1": "Grey",
+          "option2": "M"
+        },
+        {
+          "sku": "NL-SWT-L",
+          "price": "3299.00",
+          "option1": "Grey",
+          "option2": "L"
+        },
+        {
+          "sku": "NL-SWT-XL",
+          "price": "3299.00",
+          "option1": "Grey",
+          "option2": "XL"
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": 3,
+      "title": "Canvas Field Jacket",
+      "handle": "canvas-field-jacket",
+      "product_type": "Jackets",
+      "options": [
+        {
+          "name": "Color"
+        },
+        {
+          "name": "Size"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "NL-JKT-M",
+          "price": "4999.00",
+          "option1": "Olive",
+          "option2": "M"
+        },
+        {
+          "sku": "NL-JKT-L",
+          "price": "4999.00",
+          "option1": "Olive",
+          "option2": "L"
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": 4,
+      "title": "Oxford Shirt",
+      "handle": "oxford-shirt",
+      "product_type": "Shirts",
+      "options": [
+        {
+          "name": "Color"
+        },
+        {
+          "name": "Size"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "NL-OXF-S",
+          "price": "1799.00",
+          "option1": "White",
+          "option2": "S"
+        },
+        {
+          "sku": "NL-OXF-M",
+          "price": "1799.00",
+          "option1": "White",
+          "option2": "M"
+        },
+        {
+          "sku": "NL-OXF-L",
+          "price": "1799.00",
+          "option1": "White",
+          "option2": "L"
+        },
+        {
+          "sku": "NL-OXF-XL",
+          "price": "1799.00",
+          "option1": "White",
+          "option2": "XL"
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": 5,
+      "title": "Twill Trouser",
+      "handle": "twill-trouser",
+      "product_type": "Trousers",
+      "options": [
+        {
+          "name": "Color"
+        },
+        {
+          "name": "Size"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "NL-TRS-30",
+          "price": "2199.00",
+          "option1": "Khaki",
+          "option2": "30"
+        },
+        {
+          "sku": "NL-TRS-32",
+          "price": "2199.00",
+          "option1": "Khaki",
+          "option2": "32"
+        },
+        {
+          "sku": "NL-TRS-34",
+          "price": "2199.00",
+          "option1": "Khaki",
+          "option2": "34"
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": 6,
+      "title": "Striped Scarf",
+      "handle": "striped-scarf",
+      "product_type": "Accessories",
+      "options": [
+        {
+          "name": "Color"
+        },
+        {
+          "name": "Size"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "NL-SCF-One Size",
+          "price": "799.00",
+          "option1": "Wine",
+          "option2": "One Size"
+        }
+      ],
+      "images": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "invex": {
+      "type": "http",
+      "url": "http://localhost:8000/mcp",
+      "headers": { "Authorization": "Bearer invex_demo_operator_key" }
+    },
+    "invex-local": {
+      "command": "python",
+      "args": ["mcp-server/server.py"],
+      "env": { "INVEX_API_URL": "http://localhost:8000", "INVEX_AGENT_KEY": "invex_demo_operator_key" }
+    }
+  }
+}
