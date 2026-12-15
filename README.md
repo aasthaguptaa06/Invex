@@ -8,11 +8,13 @@ Inventory management for a D2C fashion brand that people run by clicking or typi
 
 | | Link |
 |---|---|
-| Admin app | `https://invex-foqk.onrender.com` |
-| Agentic JSON site | `https://invex-foqk.onrender.com/agent` |
-| MCP server | `https://invex-foqk.onrender.com/mcp` |
-| API reference | `https://invex-foqk.onrender.com/docs` |
-| Demo video | `ADD-VIDEO-LINK` |
+| Admin app | https://invex-foqk.onrender.com |
+| Agentic JSON site | https://invex-foqk.onrender.com/agent |
+| MCP server | https://invex-foqk.onrender.com/mcp |
+| API reference | https://invex-foqk.onrender.com/docs |
+| Demo video | ADD-VIDEO-LINK |
+
+The site is on a free plan and sleeps when idle, so the first visit can take about a minute. `/mcp` is for MCP clients; a browser gets a 401 there because it sends no agent key.
 
 ## Demo logins
 
@@ -34,9 +36,15 @@ Inventory management for a D2C fashion brand that people run by clicking or typi
 - **Roles for people and agents**, checked on the server, with blocked attempts logged
 - **Brand setup**: a brand URL and your files in, a Shopify-ready store and its agentic version out
 
+## How it fits together
+
+![Architecture diagram](docs/architecture.png)
+
+Clicks, prompts, agents and MCP tools all go through the same backend services, so the same role checks and stock rules apply to each. A prompt is first turned into a validated plan, and normal code runs that plan. The AI never touches the database. More in [docs/architecture.md](docs/architecture.md).
+
 ## Tech stack
 
-React and Vite, FastAPI, SQLAlchemy and Alembic, SQLite or PostgreSQL, openpyxl, the official MCP Python SDK. An LLM is optional.
+React and Vite, FastAPI, SQLAlchemy and Alembic, SQLite or PostgreSQL, openpyxl, the official MCP Python SDK. Gemini reads free-form prompts, with a built-in parser as backup.
 
 ## Run it locally
 
@@ -55,6 +63,16 @@ uvicorn app.main:app --port 8000
 
 The first start creates the tables and loads the demo data.
 
+On Windows PowerShell, if `activate` is blocked, skip it and run these instead:
+
+```powershell
+copy .env.example .env
+cd backend
+python -m venv venv
+.\venv\Scripts\python -m pip install -r requirements.txt
+.\venv\Scripts\python -m uvicorn app.main:app --port 8000
+```
+
 **2. Frontend**, in a second terminal
 
 ```bash
@@ -63,7 +81,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173.
+Open http://localhost:5173. If PowerShell blocks `npm`, use `npm.cmd`.
 
 **3. MCP server** on its own, if you want it separate
 
@@ -93,10 +111,11 @@ pip install -r requirements-dev.txt && pytest           # run the tests
 | Download | `Download the inventory as csv`, `Export sales for the last 30 days in excel` |
 | Upload | Attach `sample-data/sample_inventory.xlsx` with the paperclip, then `Upload this inventory file` |
 | Dashboard | `Create a sales dashboard for the last 90 days`, `Show revenue by channel for shirts`, `Inventory dashboard`, `Monthly sales trend for suits for the last 6 months` |
+| Free wording (needs the LLM) | `make blazers a bit cheaper, around 5 percent`, `which items are about to run out?` |
 
 Deletes and changes to several products show the list and wait for you to confirm.
 
-**How prompts are read.** With no setup, a built-in parser handles prompts like these. Add an `LLM_API_KEY` for freer wording; any OpenAI-compatible service works, including Gemini. If the LLM is slow or down, the built-in parser takes over.
+**How prompts are read.** The live site uses Gemini. To use it locally, put a key from [Google AI Studio](https://aistudio.google.com/apikey) in `.env` as `LLM_API_KEY`. If the model is busy, set `LLM_MODEL` to another one, such as `gemini-flash-lite-latest`. Any OpenAI-compatible service works. Without a key, or when the LLM fails, a built-in parser reads the structured prompts above.
 
 ## Agent API
 
@@ -136,9 +155,9 @@ python mcp-server/test_client.py http://localhost:8000/mcp invex_demo_operator_k
 
 1. Push this repository to GitHub.
 2. In [Render](https://render.com), choose New, Blueprint, pick the repository and apply. `render.yaml` does the rest.
-3. Put your address in the live links above.
+3. Optional: under Environment, add `LLM_API_KEY` and `LLM_MODEL` for free-form prompts.
 
-Render's free plan sleeps when idle, so the first visit takes about a minute. It also has no permanent disk, so changes go back to the demo data after a restart. To keep them, add a PostgreSQL address as `DATABASE_URL`.
+Render's free plan has no permanent disk, so changes go back to the demo data after a restart. To keep them, add a PostgreSQL address as `DATABASE_URL`.
 
 ## Repository
 
